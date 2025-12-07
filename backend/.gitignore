@@ -1,0 +1,29 @@
+.DS_Store/
+*.obj
+*.mtl
+.env
+
+# dependencies
+node_modules/
+
+# env
+.env
+.env.*
+
+# builds
+dist/
+build/
+.next/
+coverage/
+
+# misc
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+*.obj
+*.fbx
+*.glb
+*.gltf
+*.blend
