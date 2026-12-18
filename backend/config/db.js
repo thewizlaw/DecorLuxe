@@ -1,15 +1,17 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
+
 dotenv.config();
 
 const connectDB = async () => {
-    try{
-        await mongoose.connect(process.env.MONGO_URI);
-        console.log('MongoDB connected');
-    }catch(error){
-        console.error('Error connecting to MongoDB:', error);
-         process.exit(1);
-    }
+  const mongoUri = process.env.MONGO_URI;
+
+  if (!mongoUri) {
+    throw new Error('MONGO_URI is not configured');
+  }
+
+  await mongoose.connect(mongoUri);
+  console.log('MongoDB connection established');
 };
 
 export default connectDB;
